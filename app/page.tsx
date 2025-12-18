@@ -104,6 +104,12 @@ export default function Home() {
         >
           <FaImages /> Fotos
         </button>
+        <button 
+          className={`nav-btn ${activeSection === 'raw' ? 'active' : ''}`}
+          onClick={() => setActiveSection('raw')}
+        >
+          📄 RAW JSON
+        </button>
       </nav>
 
       <main className="main-content">
@@ -236,6 +242,11 @@ export default function Home() {
         {/* Seção de Fotos */}
         {activeSection === 'photos' && (
           <PhotosSection photos={data.photos.slice(0, 12)} loading={loading.photos} />
+        )}
+
+        {/* NOVA SEÇÃO - RAW JSON */}
+        {activeSection === 'raw' && (
+          <RawJSONSection data={data} loading={loading} />
         )}
       </main>
 
@@ -391,3 +402,159 @@ const PhotosSection = ({ photos, loading }) => (
     )}
   </div>
 );
+
+//Componente RAW JSON
+const RawJSONSection = ({ data, loading }) => {
+  const [selectedEndpoint, setSelectedEndpoint] = useState('users');
+  const [copied, setCopied] = useState(false);
+
+  const endpoints = [
+    { key: 'users', name: 'Usuários', data: data.users },
+    { key: 'posts', name: 'Posts', data: data.posts },
+    { key: 'comments', name: 'Comentários', data: data.comments },
+    { key: 'albums', name: 'Álbuns', data: data.albums },
+    { key: 'photos', name: 'Fotos', data: data.photos },
+    { key: 'todos', name: 'Tarefas', data: data.todos }
+  ];
+
+  const handleCopy = () => {
+    const jsonString = JSON.stringify(endpoints.find(e => e.key === selectedEndpoint)?.data, null, 2);
+    navigator.clipboard.writeText(jsonString);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownload = () => {
+    const endpoint = endpoints.find(e => e.key === selectedEndpoint);
+    const jsonString = JSON.stringify(endpoint.data, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${endpoint.key}_data.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="section-detail">
+      <div className="raw-json-header">
+        <h2>📄 Dados Brutos da API</h2>
+        <p>Visualização completa dos dados JSON retornados pela API</p>
+      </div>
+
+      {loading[selectedEndpoint] ? (
+        <div className="loading-container full">
+          <TailSpin height={50} width={50} color="#795548" />
+          <p>Carregando dados {selectedEndpoint}...</p>
+        </div>
+      ) : (
+        <>
+          {/* Seletor de Endpoint */}
+          <div className="endpoint-selector">
+            <div className="selector-buttons">
+              {endpoints.map(endpoint => (
+                <button
+                  key={endpoint.key}
+                  className={`selector-btn ${selectedEndpoint === endpoint.key ? 'active' : ''}`}
+                  onClick={() => setSelectedEndpoint(endpoint.key)}
+                >
+                  {endpoint.name} ({endpoint.data.length})
+                </button>
+              ))}
+            </div>
+            
+            <div className="json-actions">
+              <button 
+                className="action-btn copy-btn"
+                onClick={handleCopy}
+                title="Copiar JSON para área de transferência"
+              >
+                {copied ? '✅ Copiado!' : '📋 Copiar JSON'}
+              </button>
+              <button 
+                className="action-btn download-btn"
+                onClick={handleDownload}
+                title="Baixar como arquivo .json"
+              >
+                ⬇️ Baixar JSON
+              </button>
+            </div>
+          </div>
+
+          {/* Informações do Endpoint */}
+          <div className="endpoint-info">
+            <div className="info-card">
+              <h4>📋 Informações do Endpoint</h4>
+              <div className="info-grid">
+                <div>
+                  <strong>Endpoint:</strong>
+                  <code>/api/{selectedEndpoint}</code>
+                </div>
+                <div>
+                  <strong>URL Completa:</strong>
+                  <code>https://jsonplaceholder.typicode.com/{selectedEndpoint}</code>
+                </div>
+                <div>
+                  <strong>Total de Itens:</strong>
+                  <span className="count-badge">{endpoints.find(e => e.key === selectedEndpoint)?.data.length}</span>
+                </div>
+                <div>
+                  <strong>Método HTTP:</strong>
+                  <span className="method-badge">GET</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Visualização do JSON */}
+          <div className="json-viewer">
+            <div className="json-header">
+              <h4>📦 Dados JSON Retornados</h4>
+              <small>Formato: JSON | Tipo: Array de objetos</small>
+            </div>
+            <pre className="json-content">
+              {JSON.stringify(endpoints.find(e => e.key === selectedEndpoint)?.data, null, 2)}
+            </pre>
+          </div>
+
+          {/* Estrutura do Objeto */}
+          <div className="json-structure">
+            <h4>🏗️ Estrutura do Objeto</h4>
+            <div className="structure-grid">
+              {selectedEndpoint === 'users' && (
+                <>
+                  <code className="structure-item">id: number</code>
+                  <code className="structure-item">name: string</code>
+                  <code className="structure-item">username: string</code>
+                  <code className="structure-item">email: string</code>
+                  <code className="structure-item">phone: string</code>
+                  <code className="structure-item">website: string</code>
+                </>
+              )}
+              {selectedEndpoint === 'posts' && (
+                <>
+                  <code className="structure-item">userId: number</code>
+                  <code className="structure-item">id: number</code>
+                  <code className="structure-item">title: string</code>
+                  <code className="structure-item">body: string</code>
+                </>
+              )}
+              {selectedEndpoint === 'comments' && (
+                <>
+                  <code className="structure-item">postId: number</code>
+                  <code className="structure-item">id: number</code>
+                  <code className="structure-item">name: string</code>
+                  <code className="structure-item">email: string</code>
+                  <code className="structure-item">body: string</code>
+                </>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};

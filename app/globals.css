@@ -516,3 +516,258 @@ body {
     padding: 1rem;
   }
 }
+
+.raw-json-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.raw-json-header h2 {
+  color: #795548;
+  margin-bottom: 0.5rem;
+}
+
+.raw-json-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Seletor de Endpoints */
+.endpoint-selector {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.5rem;
+  border: 2px solid #e0e0e0;
+}
+
+.selector-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.selector-btn {
+  padding: 8px 16px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  color: #555;
+}
+
+.selector-btn:hover {
+  background: #f5f5f5;
+  border-color: #795548;
+}
+
+.selector-btn.active {
+  background: #795548;
+  color: white;
+  border-color: #5D4037;
+  font-weight: bold;
+}
+
+.json-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.copy-btn:hover {
+  background: #388E3C;
+  transform: translateY(-2px);
+}
+
+.download-btn {
+  background: #2196F3;
+  color: white;
+}
+
+.download-btn:hover {
+  background: #1976D2;
+  transform: translateY(-2px);
+}
+
+/* Informações do Endpoint */
+.endpoint-info {
+  margin-bottom: 1.5rem;
+}
+
+.info-card {
+  background: #FFF3E0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-left: 6px solid #FF9800;
+}
+
+.info-card h4 {
+  color: #E65100;
+  margin-bottom: 1rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.info-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-grid strong {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.info-grid code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.count-badge {
+  background: #795548;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.method-badge {
+  background: #4CAF50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+/* Visualizador JSON */
+.json-viewer {
+  background: #263238;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 3px solid #37474F;
+}
+
+.json-header {
+  background: #37474F;
+  padding: 1rem 1.5rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.json-header h4 {
+  color: #FFCC80;
+  margin: 0;
+}
+
+.json-header small {
+  color: #B0BEC5;
+  font-size: 0.85rem;
+}
+
+.json-content {
+  padding: 1.5rem;
+  margin: 0;
+  color: #ECEFF1;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Cores de sintaxe JSON (pode adicionar se quiser) */
+.json-content {
+  color: #ECEFF1;
+}
+
+.json-content .string { color: #C3E88D; }
+.json-content .number { color: #F78C6C; }
+.json-content .boolean { color: #FF5370; }
+.json-content .null { color: #FFCB6B; }
+.json-content .key { color: #82AAFF; }
+
+/* Estrutura do Objeto */
+.json-structure {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 2px solid #B0BEC5;
+}
+
+.json-structure h4 {
+  color: #546E7A;
+  margin-bottom: 1rem;
+}
+
+.structure-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.structure-item {
+  background: #E3F2FD;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  border-left: 4px solid #2196F3;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .selector-buttons {
+    justify-content: center;
+  }
+  
+  .json-actions {
+    flex-direction: column;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .json-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
